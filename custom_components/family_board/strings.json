@@ -1,0 +1,218 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Family Board",
+        "menu_options": {
+          "board": "The family board (household, homes, calendars)",
+          "microsoft": "A Microsoft account (Outlook calendars and To Do lists)"
+        }
+      },
+      "board": {
+        "title": "The household and its homes",
+        "description": "Name the household and the two homes it lives between. The board shows every time on both homes' clocks whenever they differ.",
+        "data": {
+          "household": "Household name",
+          "home_a_name": "First home",
+          "home_a_tz": "First home's time zone",
+          "home_b_name": "Second home",
+          "home_b_tz": "Second home's time zone"
+        }
+      },
+      "calendars": {
+        "title": "Which calendars feed the board",
+        "description": "All optional, and all changeable later under Configure. People's own calendars are set on each person. Trips are also found by their titles (flight numbers, ferry, train) on everyone's calendars. Sign a Microsoft account in first if the calendars you want are not here yet.",
+        "data": {
+          "household_calendars": "Household calendars (events for everyone)",
+          "birthday_calendars": "Birthday calendars (Outlook's Birthdays, or a shared one)",
+          "events_calendars": "Events board calendars (what you have tickets for)",
+          "trips_calendars": "Trip calendars (every event on these is a journey)",
+          "events_tags": "Events board tags (Outlook categories that put an event on the board)",
+          "lists": "Lists board (to-do lists shown as lists; empty means every Family Board list that is not somebody's chores)"
+        }
+      },
+      "microsoft": {
+        "title": "Sign a Microsoft account in",
+        "description": "Work, school or personal (Outlook.com, Hotmail). The next screen shows a code to type in on your phone; the account's calendars and To Do lists then become entities here. The defaults are the Family Hub app registration.",
+        "data": {
+          "client_id": "Application (client) ID",
+          "tenant": "Tenant (common, organizations, consumers or a tenant id)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "Microsoft will no longer refresh {account}'s access. Press Submit for a new code and sign in again on your phone."
+      },
+      "pick": {
+        "title": "Calendars and lists",
+        "description": "Signed in as {account}. Pick what this house should see. The name goes in front of the entity ids (calendar.alex_calendar); use the same name in every house so the ids match.",
+        "data": {
+          "account_name": "Name for this account",
+          "calendar_ids": "Calendars",
+          "list_ids": "To Do lists",
+          "account_scan_minutes": "Minutes between reads"
+        }
+      }
+    },
+    "progress": {
+      "signin": "On your phone or laptop, open {url} and enter the code **{code}**, then sign in as the account you want to connect. This screen moves on by itself once the sign-in is approved. The code is good for 15 minutes."
+    },
+    "error": {
+      "cannot_connect": "Microsoft could not be reached. Try again in a minute.",
+      "signin_expired": "That code expired before it was used. Press Submit for a new one.",
+      "signin_declined": "The sign-in was declined on the other device. Press Submit for a new code.",
+      "signin_refused": "Microsoft refused the sign-in: {error}",
+      "wrong_account": "That is a different Microsoft account from the one this entry was set up with. Press Submit for a new code."
+    },
+    "abort": {
+      "already_configured": "There is already a Family Board, or that Microsoft account is already signed in.",
+      "signin_declined": "The sign-in was declined on the other device. Nothing has been connected.",
+      "signin_expired": "That code expired before it was used. Start again for a new one.",
+      "signin_failed": "The sign-in did not complete.",
+      "cannot_connect": "Microsoft could not be reached.",
+      "reauth_successful": "Signed in again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Family Board",
+        "description": "The homes, the calendars and the tuning. Points are read off a chore's title, for example \"Bins (2 pts)\"; a chore without one is worth the default.",
+        "data": {
+          "household": "Household name",
+          "home_a_name": "First home",
+          "home_a_tz": "First home's time zone",
+          "home_b_name": "Second home",
+          "home_b_tz": "Second home's time zone",
+          "household_calendars": "Household calendars (events for everyone)",
+          "birthday_calendars": "Birthday calendars",
+          "events_calendars": "Events board calendars",
+          "trips_calendars": "Trip calendars",
+          "trip_pattern": "Trip pattern (regular expression matched against titles and locations)",
+          "days_ahead": "Days in the week-ahead list",
+          "board_days": "Days the Events board looks ahead",
+          "trip_days": "Days trips are looked for",
+          "scan_minutes": "Minutes between reads",
+          "default_points": "Points for a chore with none in its title",
+          "count_vanished_as_done": "A chore that disappears from its list counts as done",
+          "events_tags": "Events board tags (Outlook categories that put an event on the board)",
+          "lists": "Lists board (to-do lists shown as lists; empty means every Family Board list that is not somebody's chores)"
+        }
+      },
+      "account": {
+        "title": "Calendars and lists",
+        "description": "Signed in as {account}. Pick what this house should see.",
+        "data": {
+          "account_name": "Name for this account",
+          "calendar_ids": "Calendars",
+          "list_ids": "To Do lists",
+          "account_scan_minutes": "Minutes between reads"
+        }
+      }
+    },
+    "error": {
+      "invalid_pattern": "That is not a valid regular expression (a bracket left open?)."
+    },
+    "abort": {
+      "not_loaded": "Microsoft will no longer refresh this account's access; sign in again first.",
+      "cannot_connect": "Microsoft could not be reached."
+    }
+  },
+  "config_subentries": {
+    "person": {
+      "initiate_flow": {
+        "user": "Add a person",
+        "reconfigure": "Edit person"
+      },
+      "entry_type": "Person",
+      "step": {
+        "user": {
+          "title": "Add a person",
+          "description": "Their calendars give them a column on Today; their to-do list is their chores. A birthday here puts them on the birthdays list with their age.",
+          "data": {
+            "name": "Name",
+            "short_name": "Short name (for a narrow column)",
+            "colour": "Colour",
+            "role": "Role",
+            "calendars": "Their calendars",
+            "chores": "Their chores list",
+            "birthday": "Birthday"
+          }
+        },
+        "reconfigure": {
+          "title": "Edit person",
+          "data": {
+            "name": "Name",
+            "short_name": "Short name (for a narrow column)",
+            "colour": "Colour",
+            "role": "Role",
+            "calendars": "Their calendars",
+            "chores": "Their chores list",
+            "birthday": "Birthday"
+          }
+        }
+      },
+      "error": {
+        "name_required": "Give the person a name.",
+        "already_configured": "There is already somebody with that name."
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      }
+    },
+    "birthday": {
+      "initiate_flow": {
+        "user": "Add a birthday",
+        "reconfigure": "Edit birthday"
+      },
+      "entry_type": "Birthday",
+      "step": {
+        "user": {
+          "title": "Add a birthday",
+          "description": "Somebody the house keeps a date for and nothing else: a grandparent, an uncle, a school friend. They get no column and no chores, just the date every year.",
+          "data": {
+            "name": "Name",
+            "birthday": "Birthday"
+          }
+        },
+        "reconfigure": {
+          "title": "Edit birthday",
+          "data": {
+            "name": "Name",
+            "birthday": "Birthday"
+          }
+        }
+      },
+      "error": {
+        "name_required": "Give them a name.",
+        "already_configured": "There is already a birthday for that name."
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      }
+    }
+  },
+  "issues": {
+    "missing_calendar": {
+      "title": "A calendar Family Board reads has gone",
+      "description": "The calendar \"{name}\" is no longer in {account}'s Microsoft account: it was deleted, or is no longer shared with the account. Family Board leaves it out. Untick it under the account's Configure in Family Board, or share it again."
+    },
+    "missing_list": {
+      "title": "A To Do list Family Board reads has gone",
+      "description": "The To Do list \"{name}\" is no longer in {account}'s Microsoft account: it was deleted, or is no longer shared with the account. Family Board leaves it out. Untick it under the account's Configure in Family Board, or share it again."
+    },
+    "missing_entity": {
+      "title": "Family Board names an entity that does not exist",
+      "description": "{where} in Family Board's settings include {entity}, which this Home Assistant no longer provides (renamed, from an integration that was removed, or a calendar or list that has gone from its account or is no longer ticked there). The board leaves it out. Choose the right one under the board's Configure, or on the person."
+    }
+  },
+  "selector": {
+    "role": {
+      "options": {
+        "adult": "Adult",
+        "child": "Child",
+        "guest": "Guest"
+      }
+    }
+  }
+}
