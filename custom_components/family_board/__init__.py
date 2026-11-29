@@ -44,6 +44,7 @@ BOARD_PLATFORMS = [Platform.SENSOR]
 ACCOUNT_PLATFORMS = [Platform.CALENDAR, Platform.TODO]
 _STATIC_REGISTERED = f"{DOMAIN}_static_registered"
 _CARD_URL = f"{DOMAIN}_card_url"
+_CARD_ON = f"{DOMAIN}_card_on"           # the card is in the frontend now: taken out with the last set-up, put back with the next
 
 
 def _kind(entry: ConfigEntry) -> str:
@@ -74,10 +75,18 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         await hass.http.async_register_static_paths(
             [StaticPathConfig(URL_BASE, str(Path(__file__).parent / "www"), cache_headers=False)])
         hass.data[_STATIC_REGISTERED] = True
+    await _async_add_card(hass)
+    return True
+
+
+async def _async_add_card(hass: HomeAssistant) -> None:
+    """The card in front of every dashboard and in the dashboard resources, once."""
+    if hass.data.get(_CARD_ON):
+        return
+    hass.data[_CARD_ON] = True
     url = await _card_url(hass)
     frontend.add_extra_js_url(hass, url)
     async_schedule_card_resource(hass, url)
-    return True
 
 
 def _device(devices: dr.DeviceRegistry, entry_id: str, identifier: tuple[str, str]) -> dr.DeviceEntry | None:
@@ -125,6 +134,8 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    if hass.data.get(_CARD_ON) is False:          # removing the last set-up had taken the card away until a restart
+        await _async_add_card(hass)
     if _kind(entry) == ENTRY_MICROSOFT:
         account = AccountCoordinator(hass, entry)
         await account.async_config_entry_first_refresh()
@@ -181,3 +192,4 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     if not any(_kind(e) == ENTRY_BOARD for e in hass.config_entries.async_entries(DOMAIN) if e.entry_id != entry.entry_id):
         frontend.remove_extra_js_url(hass, await _card_url(hass))
         await async_remove_card_resource(hass)
+        hass.data[_CARD_ON] = False

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2
+
+- Removing the last set-up and adding one again brings the card back without restarting Home Assistant.
+
 ## 0.4.1 (29 November 2026)
 
 A code review found these. Each fix has a test that fails without it.
